@@ -1,0 +1,31 @@
+Reservas del Rosario | Paradigmas de Programación CR
+Integrante identificada: Asly Valentina Acuña Palencia. Completar integrantes y códigos del equipo actual.
+Python 3.10 con Tkinter y SQLite (biblioteca estándar). En Windows, extraer la carpeta completa.
+Desde la raíz de Reservas del Rosario, abrir PowerShell y ejecutar
+  python ".\01_Codigo\app.py"
+Para ejecutar las diez pruebas con SQLite en memoria desde esa misma carpeta
+  python -m unittest discover -s 01_Codigo -v
+La aplicación crea condominio.sqlite3 junto al programa. Conservar este archivo para mantener el historial.
+Registrar un cargo indicando torre y apartamento (ej. T2-304). Seleccionar su fila para abonar o crear un acuerdo.
+Valores en pesos enteros y fechas AAAA-MM-DD.
+El historial muestra el consecutivo de cada recibo. Los acuerdos dividen una obligación en cuotas cada 30 días.
+Al día de vencimiento, la aplicación incluye la obligación en «Por vencer».
+Solo los movimientos Pago identifican dinero recibido. El acuerdo traslada la deuda
+a cuotas nuevas y asigna los pesos sobrantes a las primeras cuotas.
+
+Guía de sustentación
+  cartera.py · MovimientoCartera define aplicar_a. Cargo crea una obligación,
+  Cuota hereda ese método, Pago descuenta el abono y Acuerdo cierra el saldo original.
+  reporte elige la clase mediante CLASE_POR_TIPO y llama movimiento.aplicar_a(cuentas).
+  cuentas relaciona cada ID con su fila. reporte crea filas nuevas en cada consulta
+  y ordena los eventos por fecha e ID, incluidas las operaciones del día de corte.
+  test_cartera.py · test_diez_movimientos_polimorficos contiene diez ejemplos
+  ejecutables. Para ver los diez saldos esperados, leer la lista ejemplos.
+  app.py · Aplicacion.consultar usa el reporte para presentar los tres totales.
+  MovimientoCartera.__str__ muestra el movimiento en el comprobante de pago.
+  MovimientoCartera.__eq__ permite comparar dos movimientos con == por clase
+  y por el valor de todos sus campos. Los métodos se heredan en los cuatro tipos.
+
+El anexo de 02_Documento/Documento_tecnico_actualizado.docx explica el caso de T2-304.
+Para reproducirlo en pantalla sin mezclarlo con el historial guardado, copie
+app.py y cartera.py a una carpeta vacía y ejecute allí python app.py.
